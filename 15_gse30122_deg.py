@@ -92,19 +92,19 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = ["Microsoft YaHei", "SimHei"]
 fig, axes = plt.subplots(1, 2, figsize=(13, 5.5))
-for ax, (r, title) in zip(axes, [(r_glom, "肾小球 Glomerulus"), (r_tub, "肾小管间质 Tubulointerstitium")]):
+for ax, (r, title) in zip(axes, [(r_glom, "Glomerulus"), (r_tub, "Tubulointerstitium")]):
     x, y = r.logFC, -np.log10(r.p.clip(lower=1e-300))
     sig = (r.FDR < 0.05) & (r.logFC.abs() > 0.585)
     ax.scatter(x[~sig], y[~sig], s=3, c="#bbbbbb", alpha=0.5, lw=0)
     ax.scatter(x[sig & (r.logFC > 0)], y[sig & (r.logFC > 0)], s=4, c="#d62728", alpha=0.7, lw=0)
     ax.scatter(x[sig & (r.logFC < 0)], y[sig & (r.logFC < 0)], s=4, c="#1f77b4", alpha=0.7, lw=0)
-    inter = [l.strip() for l in open(os.path.join(GEO, "intersection_genes.csv"), encoding="utf-8")
-             if l.strip() and not l.lower().startswith("gene")]
-    top = r[r.gene.isin(inter)].nsmallest(6, "p")
+    SIG6 = ["AMFR", "ATF4", "HMOX1", "IGFBP6", "NFE2L2", "PER1"]
+    MARK = ["GPX4", "FTH1", "FTL", "SLC7A11"]
+    top = r[r.gene.isin(SIG6 + MARK)]
     for _, row in top.iterrows():
         ax.annotate(row.gene, (row.logFC, -np.log10(max(row.p, 1e-300))), fontsize=8,
                     xytext=(4, 4), textcoords="offset points")
-    ax.set_title(f"GSE30122 {title}: DKD vs 对照", fontsize=12)
+    ax.set_title(f"GSE30122 {title}: DKD vs control", fontsize=12)
     ax.set_xlabel("log2 FC"); ax.set_ylabel("-log10 P")
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig_geo_volcano_gse30122.png"), dpi=200)

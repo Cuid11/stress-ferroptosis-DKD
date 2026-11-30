@@ -93,10 +93,13 @@ s = (deg.FDR < 0.05) & (deg.logFC.abs() > 0.585)
 ax.scatter(x[~s], y[~s], s=3, c="#bbbbbb", alpha=0.5, lw=0)
 ax.scatter(x[s & (deg.logFC > 0)], y[s & (deg.logFC > 0)], s=4, c="#d62728", alpha=0.7, lw=0)
 ax.scatter(x[s & (deg.logFC < 0)], y[s & (deg.logFC < 0)], s=4, c="#1f77b4", alpha=0.7, lw=0)
-for _, row in sub.nsmallest(8, "p").iterrows():
+SIG6 = ["AMFR", "ATF4", "HMOX1", "IGFBP6", "NFE2L2", "PER1"]
+MARK = ["GPX4", "FTH1", "FTL", "SLC7A11"]
+lab = deg[deg.gene.isin(SIG6 + MARK)]
+for _, row in lab.iterrows():
     ax.annotate(row.gene, (row.logFC, -np.log10(max(row.p, 1e-300))), fontsize=8,
                 xytext=(4, 4), textcoords="offset points")
-ax.set_title("GSE96804 肾小球: DKD vs 对照", fontsize=12)
+ax.set_title("GSE96804 glomeruli: DKD vs control", fontsize=12)
 ax.set_xlabel("log2 FC"); ax.set_ylabel("-log10 P")
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig_geo_volcano_gse96804.png"), dpi=200)

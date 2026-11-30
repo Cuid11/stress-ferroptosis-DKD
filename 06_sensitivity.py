@@ -12,8 +12,12 @@ d["time"] = d["permth_exm"].astype(float)
 d = d[(d["time"] > 0) & d["wtsaf6"].notna() & (d["wtsaf6"] > 0)].copy()
 d["female"] = (d["RIAGENDR"] == 2).astype(float)
 d["smoker"] = np.where(d["SMQ020"] == 2, 0, np.where(d["SMQ020"] == 1, 1, np.nan))
+d["edu"] = d["DMDEDUC2"].where(d["DMDEDUC2"].isin([1, 2, 3, 4, 5]))
+d["drinker"] = np.where(d["ALQ100"].isin([1, 2]), (d["ALQ100"] == 1).astype(float),
+                        np.where(d["ALQ101"].isin([1, 2]), (d["ALQ101"] == 1).astype(float), np.nan))
 d["AL_high"] = (d["AL7"] >= 3).astype(float)
-COVS = ["RIDAGEYR", "female", "smoker", "HBA1C"]
+# 与主分析 M3 同一套协变量（终稿统一口径）
+COVS = ["RIDAGEYR", "female", "edu", "INDFMPIR", "smoker", "drinker", "HBA1C", "eGFR"]
 
 def cox(sub, event_col, xcols, label):
     cols = ["time", event_col, "wtsaf6"] + xcols
@@ -38,7 +42,7 @@ for v in hi:
 sc["ALB"] = (d9["ALB"] < d9.groupby("RIAGENDR")["ALB"].transform(lambda s: s.quantile(0.25))).astype(int)
 d9["AL9"] = sc.sum(axis=1)
 d9["AL9_high"] = (d9["AL9"] >= 4).astype(float)
-cox(d9, "dead", ["AL9_high", "RIDAGEYR", "female", "smoker"], "S1: full 9-comp AL>=4")
+cox(d9, "dead", ["AL9_high"] + COVS, "S1: full 9-comp AL>=4")
 
 # ---- S2: 剔除随访前 2 年内死亡 ----
 d2 = d[~((d["dead"] == 1) & (d["time"] < 24))].copy()
@@ -73,7 +77,7 @@ for _, r in dd.iterrows():
         rows.append((0, r["time"], 0, r["wtsaf6"], r))
     else:
         rows.append((0, r["time"], 0, r["wtsaf6"], r))
-        for g in grid[grid > r["time"]]:
+        for g in grid[grid > r["time"]:
             rows.append((r["time"], g, 0, r["wtsaf6"] * G(g) / G(r["time"]), r))
 exp = []
 for start, stop, ev, wgt, r in rows:
