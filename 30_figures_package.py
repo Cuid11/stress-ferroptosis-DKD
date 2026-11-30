@@ -20,7 +20,7 @@ def save300(img, name):
 
 # --- Fig 1-3、5-8：重编码为 300 dpi（像素不动，只改元数据） ---
 mapping = [
-    ("fig1_flowchart.png", "Fig1_study_design.png"),
+    ("fig1_composite.png", "Fig1_study_design.png"),
     ("fig2_km_rcs.png", "Fig2_AL_mortality_KM_RCS.png"),
     ("fig3_mediators.png", "Fig3_mediator_profile.png"),
     ("fig_geo_external_validation.png", "Fig5_signature_validation.png"),
