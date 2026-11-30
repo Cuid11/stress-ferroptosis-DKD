@@ -34,11 +34,12 @@ def load_mortality():
                 "permth_exm": _int(line[45:48]),
             })
         m = pd.DataFrame(recs)
+        n_missing_before = int(m["permth_exm"].isna().sum())
         m["permth_exm"] = m["permth_exm"].fillna(m["permth_int"])
-        m = pd.DataFrame(recs)
         m["cycle"] = y
         frames.append(m)
-        print(f"mortality {y}-{y2}: n={len(m)}, dead={m.mortstat.sum()}")
+        print(f"mortality {y}-{y2}: n={len(m)}, dead={m.mortstat.sum()}, "
+              f"permth_exm backfilled={n_missing_before - int(m['permth_exm'].isna().sum())}/{n_missing_before}")
     return pd.concat(frames, ignore_index=True)
 
 # ---------- 2. 按周期读取并统一变量名 ----------
