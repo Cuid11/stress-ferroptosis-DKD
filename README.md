@@ -10,6 +10,14 @@ Analysis code for the manuscript:
 
 All results are derived exclusively from publicly available, de-identified datasets.
 
+> **v1.1.0 (2026-12-01):** added the strengthening analyses requested during
+> internal review — formal survey-weighted mediation analysis (A2), clinical
+> utility evaluation with decision-curve analysis and nomogram (B3), bootstrap
+> stability selection of the signature (A1), independent projection validation
+> in a third glomerular cohort GSE104948 (B1), and a donor-level single-cell
+> test in Wilson et al. 2022 snRNA-seq (A3). Key result tables are mirrored
+> under `results/`.
+
 ## Data sources
 
 | Dataset | Access | Content |
@@ -17,6 +25,8 @@ All results are derived exclusively from publicly available, de-identified datas
 | NHANES 1999–2010 + Linked Mortality File (through 2019) | [CDC/NCHS](https://wwwn.cdc.gov/nchs/nhanes/) | 2,011 adults with diabetes, modified 7-component allostatic load (AL) score, up to 20-yr mortality follow-up |
 | GSE96804 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96804) | Glomerular microarray, 41 DKD vs 20 controls (discovery) |
 | GSE30122 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE30122) | Glomeruli (9 DKD / 26 controls) and tubulointerstitium (10 / 24), validation |
+| GSE104948 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104948) | ERCB glomeruli (Brainarray ENTREZG CDF), 7 DKD vs 18 living donors — third, unseen projection cohort |
+| Wilson et al. 2022 snRNA-seq | [CZ CELLxGENE](https://cellxgene.cziscience.com/) | Kidney-cortex snRNA-seq, 5 T2DM vs 6 control donors (donor-level test) |
 | FerrDb | [FerrDb](http://www.zhounan.org/ferrdb/) | Human ferroptosis driver/suppressor/marker catalogue (n = 969) |
 | GO:BP stress-response annotations | [AmiGO/Gene Ontology](https://amigo.geneontology.org/) | Stress-related genes (n = 484) |
 | CZ CELLxGENE | [cellxgene.cziscience.com](https://cellxgene.cziscience.com/) | Kidney single-cell reference (normal / T2DM / CKD) |
@@ -59,8 +69,23 @@ All results are derived exclusively from publicly available, de-identified datas
 32_r_sensitivity_cmprsk.R  R sensitivity replication incl. cmprsk::crr Fine–Gray
 33_cismr_corrected.py      cis-MR delta-method SE (exposure uncertainty),
                            instrument filtering (perm P<0.05, F>10), BH-FDR
-34_fig5_signature6.py      Fig 5: bidirectional ROC of the 6-gene signature
+33_r_mediation.R           A2: survey-weighted product-of-coefficients mediation
+                           (1,000 bootstrap replicate weights); ferroptosis-prone
+                           composite mediated 16.7% of AL–mortality
+34_fig5_signature6.py      Fig 5: bidirectional ROC + GSE104948 projection (3-panel)
+34_r_dca_nomo.R            B3: survey-weighted decision-curve analysis, nomogram
+                           and calibration for 10-year mortality (Fig 10)
+35_bootstrap_stability.py  A1: bootstrap stability selection (1,000 resamples per
+                           cohort); per-gene selection frequencies (Suppl. Fig S1)
 35_fig1_framework.py       Fig 1 composite (flowchart + four-layer framework)
+37_mediation_figure.py     Mediation path diagram (Fig 3C)
+38_gse104948_validation.py B1 v1 (superseded; kept for provenance)
+38b_gse104948_validation_v2.py  B1 final: GSE104948 projection, direction-corrected
+                           z-score, AUC 0.913 (95% CI 0.762–1.000)
+39_wilson2022_donorlevel.py A3: donor-level single-cell test (Wilson 2022,
+                           5 T2DM vs 6 controls; Suppl. Fig S2 / Table S9)
+results/                   Key result tables (mediation, stability, GSE104948,
+                           Wilson 2022 donor-level, DCA model C-indices)
 dl.py, tabix_http.py       Download / tabix-over-HTTP helpers
 ```
 
@@ -72,16 +97,19 @@ dl.py, tabix_http.py       Download / tabix-over-HTTP helpers
   yields a non-overlapping 7-gene set (CTNNB1, EGFR, HMGB1, HSF1, JUN, PDE4B,
   ZFP36) with poorer cross-cohort discrimination — a platform-dependent
   feature-selection instability that is reported transparently in the
-  manuscript (see `31_signature_evaluation.py`).
+  manuscript (see `31_signature_evaluation.py`, `35_bootstrap_stability.py`).
 - cis-MR is reported with delta-method standard errors propagating exposure
   uncertainty, instrument filtering (permutation P < 0.05 and F > 10) and
   Benjamini–Hochberg FDR across 12 tests (`33_cismr_corrected.py`). After
   filtering, no robust genetically proxied effect survives.
+- The donor-level single-cell test in Wilson et al. 2022 (early-stage T2DM
+  nephrectomy cortex) was null for disease-state discrimination and is
+  reported as such; single-cell evidence is used for cell-type localisation.
 
 ## Environment
 
-- Python ≥ 3.10: `pandas numpy scipy scikit-learn statsmodels lifelines matplotlib pyreadstat requests`
-- R ≥ 4.4: `survey`, `survival`, `cmprsk`, `data.table`, `limma` (Bioconductor)
+- Python ≥ 3.10: `pandas numpy scipy scikit-learn statsmodels lifelines matplotlib pyreadstat requests anndata h5py`
+- R ≥ 4.4: `survey`, `survival`, `cmprsk`, `data.table`, `rms`, `limma` (Bioconductor)
 
 ```bash
 pip install -r requirements.txt
@@ -106,7 +134,7 @@ If you use this code, please cite the archived release:
 
 > Cui, D. et al. Analysis code for "Allostatic load is associated with
 > mortality in diabetes and with a ferroptosis-susceptibility transcriptomic
-> state in diabetic kidney disease" (v1.0.2). Zenodo.
+> state in diabetic kidney disease". Zenodo.
 > https://doi.org/10.5281/zenodo.24706456
 
 Repository: https://github.com/Cuid11/stress-ferroptosis-DKD
