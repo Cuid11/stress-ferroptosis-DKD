@@ -1,5 +1,7 @@
 # Allostatic load × ferroptosis × diabetic kidney disease
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24706456.svg)](https://doi.org/10.5281/zenodo.24706456)
+
 Analysis code for the manuscript:
 
 > **Allostatic load is associated with mortality in diabetes and with a
@@ -100,8 +102,14 @@ adjust the path constants at the top of each script before running.
 
 ## Citation
 
-If you use this code, please cite this repository:
-https://github.com/Cuid11/stress-ferroptosis-DKD
+If you use this code, please cite the archived release:
+
+> Cui, D. et al. Analysis code for "Allostatic load is associated with
+> mortality in diabetes and with a ferroptosis-susceptibility transcriptomic
+> state in diabetic kidney disease" (v1.0.2). Zenodo.
+> https://doi.org/10.5281/zenodo.24706456
+
+Repository: https://github.com/Cuid11/stress-ferroptosis-DKD
 
 ## License
 
