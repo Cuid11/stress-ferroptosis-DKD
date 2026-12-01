@@ -1,0 +1,17 @@
+GSE104948 (ERCB glomeruli, Brainarray ENTREZG CDF) independent projection validation (no retraining)
+samples: 25 (DKD 7, living-donor controls 18)
+genes projected: 5/6 ['AMFR', 'HMOX1', 'IGFBP6', 'NFE2L2', 'PER1']
+direction-corrected z-score AUC = 0.913
+HMOX1: GSE30122 logFC +1.428 -> GSE104948 mean-diff +0.700 (concordant)
+NFE2L2: GSE30122 logFC -0.756 -> GSE104948 mean-diff -0.027 (concordant)
+PER1: GSE30122 logFC -0.729 -> GSE104948 mean-diff -1.028 (concordant)
+IGFBP6: GSE30122 logFC +0.773 -> GSE104948 mean-diff +1.910 (concordant)
+AMFR: GSE30122 logFC +0.647 -> GSE104948 mean-diff -0.083 (DISCORDANT)
+bootstrap 95% CI for AUC (10,000 resamples): 0.762-1.000
+sensitivity projection with GSE96804-derived signs: AUC = 0.825
+single-gene (direction-corrected, GSE30122 signs):
+  HMOX1: AUC 0.762  Wilcoxon P=0.0474
+  NFE2L2: AUC 0.492  Wilcoxon P=0.9764
+  PER1:  AUC 0.960  Wilcoxon P=0.0001
+  IGFBP6: AUC 1.000  Wilcoxon P<0.0001
+  AMFR:  AUC 0.429  Wilcoxon P=0.6149

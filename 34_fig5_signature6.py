@@ -2,7 +2,8 @@
 """Fig5：6 基因签名（GSE30122肾小球三算法共识）双向验证 ROC
 A: train 96804glom -> 30122glom / 30122tub
 B: reverse train 30122glom -> 96804glom
-输出 figures/fig_geo_external_validation.png（覆盖旧版7基因图）"""
+C: GSE104948 独立投影（不再训练）
+输出 figures/fig_geo_external_validation.png"""
 import gzip, io, os, warnings
 warnings.filterwarnings("ignore")
 import numpy as np
@@ -69,7 +70,7 @@ print(f"96804glom->30122glom AUC={auc_g:.3f}; ->30122tub AUC={auc_t:.3f}; 30122g
 
 plt.rcParams["font.family"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
-fig, axes = plt.subplots(1, 2, figsize=(11, 5))
+fig, axes = plt.subplots(1, 3, figsize=(15.5, 5))
 ax = axes[0]
 ax.plot(fpr_g, tpr_g, c="#d62728", lw=2, label=f"GSE30122 glomeruli AUC={auc_g:.2f}")
 ax.plot(fpr_t, tpr_t, c="#1f77b4", lw=2, label=f"GSE30122 tubulointerstitium AUC={auc_t:.2f}")
@@ -80,6 +81,12 @@ ax = axes[1]
 ax.plot(fpr_r, tpr_r, c="#2ca02c", lw=2, label=f"GSE96804 glomeruli AUC={auc_r:.2f}")
 ax.plot([0, 1], [0, 1], "k--", lw=0.8)
 ax.set_title("B  Reverse validation (trained in GSE30122 glomeruli)", fontsize=10.5)
+ax.set_xlabel("1 - specificity"); ax.set_ylabel("Sensitivity"); ax.legend(loc="lower right", fontsize=9)
+ax = axes[2]
+roc10 = pd.read_csv(os.path.join(BASE, "data", "results", "gse104948_roc.csv"))
+ax.plot(roc10.fpr, roc10.tpr, c="#9467bd", lw=2, label="GSE104948 glomeruli AUC=0.91\n(95% CI 0.76–1.00)")
+ax.plot([0, 1], [0, 1], "k--", lw=0.8)
+ax.set_title("C  Independent projection (no retraining,\n7 DKD vs 18 living donors)", fontsize=10.5)
 ax.set_xlabel("1 - specificity"); ax.set_ylabel("Sensitivity"); ax.legend(loc="lower right", fontsize=9)
 fig.suptitle("Six-gene stress-ferroptosis signature (HMOX1, NFE2L2, ATF4, PER1, IGFBP6, AMFR): cross-cohort validation", fontsize=11)
 fig.tight_layout(rect=[0, 0, 1, 0.94])
