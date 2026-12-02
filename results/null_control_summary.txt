@@ -1,4 +1,4 @@
-60-gene null control (random resampling from GO-stress + FerrDb union, n=1041 background genes)
+60-gene null control (random resampling from GO-stress ∪ FerrDb union, n=1041 background genes)
 iterations: 200 | pipeline: identical 3-algorithm consensus (LASSO+SVM-RFE+RF), signature selection in GSE30122
 REAL 60-gene set: OOF AUC = 1.000 | reverse transfer (GSE30122->GSE96804) = 0.684 | forward transfer (refit GSE96804->GSE30122) = 0.829
 NULL distribution: OOF AUC median 1.000 (95% range 1.000-1.000)
