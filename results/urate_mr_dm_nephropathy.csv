@@ -1,0 +1,2 @@
+trait,n_snp,min_F,IVW_beta,IVW_se,IVW_OR,IVW_lo,IVW_hi,IVW_p,Q,Q_p,Egger_OR,Egger_p,Egger_int,Egger_int_p,WM_OR,WM_lo,WM_hi,WM_p,Steiger_dir_ok
+Serum urate,149,29.4,0.0524,0.0527,1.054,0.95,1.168,0.32,203.2,0.00177,1.022,0.76,0.002,0.543,1.029,0.895,1.183,0.69,True
