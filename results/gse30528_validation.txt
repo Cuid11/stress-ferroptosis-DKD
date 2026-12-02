@@ -1,0 +1,4 @@
+GSE30528 projection validation (no retraining)
+samples: 22 (DKD 9, CTRL 13)
+signature: ['HMOX1', 'NFE2L2', 'ATF4', 'PER1', 'IGFBP6', 'AMFR']
+direction-corrected z-score AUC = 1.000
