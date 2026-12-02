@@ -77,7 +77,7 @@ for _, r in dd.iterrows():
         rows.append((0, r["time"], 0, r["wtsaf6"], r))
     else:
         rows.append((0, r["time"], 0, r["wtsaf6"], r))
-        for g in grid[grid > r["time"]:
+        for g in grid[grid > r["time"]]:
             rows.append((r["time"], g, 0, r["wtsaf6"] * G(g) / G(r["time"]), r))
 exp = []
 for start, stop, ev, wgt, r in rows:

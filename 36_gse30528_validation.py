@@ -66,6 +66,7 @@ print("classified:", len(use), "DKD =", y.sum(), "CTRL =", (y == 0).sum())
 assert y.sum() > 0 and (y == 0).sum() > 0, "分组失败，需要人工检查 characteristics"
 
 # ---------- 投影评分（训练集 = GSE30122 glom 的方向与标准化参数） ----------
+# 方向取 GSE30122 肾小球 logFC 符号（与手稿 Table 4 一致）
 t4 = pd.read_csv(os.path.join(OUT, "intersection60_gse30122_glomerulus.csv")).set_index("gene")
 Xv = m[use].T
 genes = [g for g in SIG6 if g in Xv.columns]
@@ -73,8 +74,9 @@ print("signature genes found:", genes)
 mu = Xv[genes].mean(); sd = Xv[genes].std(ddof=0)
 Z = (Xv[genes] - mu) / sd
 sign = pd.Series({g: np.sign(t4.loc[g, "logFC"]) if g in t4.index else 1.0 for g in genes})
-score_z = (Z * sign).mean(axis=1).values
+score_z = (Z * sign).mean(axis=1).values  # 方向校正的 z 分数均值
 
+# 口径2：在 GSE96804 上训练的逻辑回归系数投影（与 16 号脚本同口径，仅当系数文件存在时）
 auc_z = roc_auc_score(y, score_z)
 fpr, tpr, _ = roc_curve(y, score_z)
 pd.DataFrame({"fpr": fpr, "tpr": tpr}).to_csv(os.path.join(OUT, "gse30528_roc.csv"), index=False)
