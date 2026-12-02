@@ -18,6 +18,16 @@ All results are derived exclusively from publicly available, de-identified datas
 > test in Wilson et al. 2022 snRNA-seq (A3). Key result tables are mirrored
 > under `results/`.
 
+> **v1.3.0 (2026-12-02):** added the genetic and single-cell extensions —
+> two-sample MR of systemic iron status (Bell et al. 2021 instruments vs
+> FinnGen R11 diabetic nephropathy; null across serum iron, ferritin, TSAT and
+> TIBC) and of serum urate (Cho et al. 2024, GCST90319906; null), and a
+> donor-level replication in the KPMP/CELLxGENE biopsy-confirmed DKD kidney
+> snRNA-seq atlas (53 DKD vs 65 reference donors; direction-corrected
+> signature score significantly higher in DKD in both podocytes,
+> P = 0.0006, and proximal-tubule cells, P < 0.0001 — stage-dependent
+> complement to the null Wilson et al. early-stage T2DM test).
+
 ## Data sources
 
 | Dataset | Access | Content |
@@ -27,6 +37,9 @@ All results are derived exclusively from publicly available, de-identified datas
 | GSE30122 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE30122) | Glomeruli (9 DKD / 26 controls) and tubulointerstitium (10 / 24), validation |
 | GSE104948 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104948) | ERCB glomeruli (Brainarray ENTREZG CDF), 7 DKD vs 18 living donors — third, unseen projection cohort |
 | Wilson et al. 2022 snRNA-seq | [CZ CELLxGENE](https://cellxgene.cziscience.com/) | Kidney-cortex snRNA-seq, 5 T2DM vs 6 control donors (donor-level test) |
+| KPMP/HuBMAP kidney snRNA-seq atlas | [CZ CELLxGENE](https://cellxgene.cziscience.com/) | Biopsy-confirmed DKD, 53 DKD vs 65 reference donors (donor-level replication) |
+| Bell et al. 2021 iron-homeostasis GWAS | [GWAS Catalog GCST011366–011369](https://www.ebi.ac.uk/gwas/) | Two-sample MR instruments: serum iron, ferritin, TSAT, TIBC |
+| Cho et al. 2024 serum-urate GWAS | [GWAS Catalog GCST90319906](https://www.ebi.ac.uk/gwas/) | Two-sample MR instruments (European-ancestry arm, n = 677,373) |
 | FerrDb | [FerrDb](http://www.zhounan.org/ferrdb/) | Human ferroptosis driver/suppressor/marker catalogue (n = 969) |
 | GO:BP stress-response annotations | [AmiGO/Gene Ontology](https://amigo.geneontology.org/) | Stress-related genes (n = 484) |
 | CZ CELLxGENE | [cellxgene.cziscience.com](https://cellxgene.cziscience.com/) | Kidney single-cell reference (normal / T2DM / CKD) |
@@ -84,8 +97,20 @@ All results are derived exclusively from publicly available, de-identified datas
                            z-score, AUC 0.913 (95% CI 0.762–1.000)
 39_wilson2022_donorlevel.py A3: donor-level single-cell test (Wilson 2022,
                            5 T2DM vs 6 controls; Suppl. Fig S2 / Table S9)
+40_null_control_60genes.py Pool-matched null control: 200 random 60-gene sets
+                           through the identical consensus pipeline
+41–42_r_*.R                R replications: Table 1 survey tests, limma GSE30122
+43_kpmp_donorlevel.py      Donor-level replication in the KPMP/CELLxGENE
+                           biopsy-confirmed DKD atlas (53 vs 65 donors;
+                           Suppl. Fig S4 / Table S13)
+44_iron_mr.py              Two-sample MR: Bell 2021 iron-status instruments
+                           vs FinnGen R11 diabetic nephropathy (all null)
+45_iron_mr_forest.py       Fig 11: MR forest plot (iron biomarkers + urate)
+46_urate_mr.py             Two-sample MR: Cho 2024 serum urate (GCST90319906,
+                           149 instruments; null)
 results/                   Key result tables (mediation, stability, GSE104948,
-                           Wilson 2022 donor-level, DCA model C-indices)
+                           Wilson 2022 donor-level, DCA model C-indices,
+                           iron/urate MR, KPMP donor-level)
 dl.py, tabix_http.py       Download / tabix-over-HTTP helpers
 ```
 
@@ -104,7 +129,16 @@ dl.py, tabix_http.py       Download / tabix-over-HTTP helpers
   filtering, no robust genetically proxied effect survives.
 - The donor-level single-cell test in Wilson et al. 2022 (early-stage T2DM
   nephrectomy cortex) was null for disease-state discrimination and is
-  reported as such; single-cell evidence is used for cell-type localisation.
+  reported as such; the identical pipeline in the KPMP/CELLxGENE
+  biopsy-confirmed DKD atlas (53 vs 65 donors) was positive in both podocytes
+  and proximal-tubule cells — read together, the single-cell discrimination
+  is stage- and cohort-dependent (`39_wilson2022_donorlevel.py`,
+  `43_kpmp_donorlevel.py`).
+- Two-sample MR of systemic iron status (four biomarkers; Bell et al. 2021
+  instruments) and of serum urate (Cho et al. 2024) against FinnGen R11
+  diabetic nephropathy were both null, concordant with the cis-MR null:
+  the iron/oxidative signal is exposure-associated, not germline-encoded
+  (`44_iron_mr.py`, `46_urate_mr.py`).
 
 ## Environment
 
