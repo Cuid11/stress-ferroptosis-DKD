@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """A1: bootstrap 稳定性选择 — 双队列各 1000 次重采样，统计基因入选频率
 复用 13_ml_signature.py 的三算法共识管线（LASSO + SVM-RFE + RF，≥2/3 共识）。
-输出: stability_freq.csv, stability_summary.txt, FigS_stability_selection.png
+输出: stability_freq.csv, stability_summary.txt, Supplementary_Fig_S1_stability.png
 """
 import pandas as pd, numpy as np, os, io, gzip, time
 from sklearn.linear_model import LogisticRegressionCV
@@ -124,5 +124,5 @@ ax.set_ylabel(f"Selection frequency in {freq.columns[1]} (1000 bootstraps)")
 ax.set_xlim(-0.03, 1.03); ax.set_ylim(-0.03, 1.03)
 ax.set_title(f"Stability selection: {len(core60)} genes >=60% in both cohorts", fontsize=10)
 fig.tight_layout()
-fig.savefig(os.path.join(FIG, "FigS_stability_selection.png"))
+fig.savefig(os.path.join(FIG, "Supplementary_Fig_S1_stability.png"))
 print("figure saved")

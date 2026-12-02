@@ -5,7 +5,7 @@
   1) 6 基因逐基因 donor-level Wilcoxon (DKD vs CTRL)
   2) 方向校正签名分数 (GSE30122 肾小球 logFC 方向) donor-level Wilcoxon
 输出: data/results/wilson2022_donorlevel.csv / wilson2022_signature_score.csv
-      submission_figures/FigS_wilson2022_donor.png (Supplementary Figure S2)
+      submission_figures/Supplementary_Fig_S2_wilson2022_donor.png (Supplementary Figure S2)
 """
 import anndata as ad
 import numpy as np
@@ -101,6 +101,6 @@ res.to_csv(os.path.join(OUT, "wilson2022_signature_score.csv"), index=False)
 fig.suptitle("Donor-level replication of the six-gene stress-ferroptosis signature "
              "(Wilson et al. 2022, kidney cortex snRNA-seq; 5 T2DM vs 6 control donors)", fontsize=11)
 fig.tight_layout(rect=[0, 0, 1, 0.94])
-fig.savefig(os.path.join(FIG, "FigS_wilson2022_donor.png"), dpi=200)
+fig.savefig(os.path.join(FIG, "Supplementary_Fig_S2_wilson2022_donor.png"), dpi=200)
 print(res.to_string(index=False))
 print("DONE")
