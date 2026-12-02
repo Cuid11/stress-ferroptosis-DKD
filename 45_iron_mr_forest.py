@@ -52,6 +52,6 @@ ax.set_title("Two-sample Mendelian randomisation: iron status and serum urate \u
              "(Bell et al. 2021 / Cho et al. 2024 instruments vs FinnGen R11 DM_NEPHROPATHY; all estimates null)", fontsize=10)
 for s in ["top", "right", "left"]:
     ax.spines[s].set_visible(False)
-fig.subplots_adjust(left=0.16, right=0.60, top=0.86, bottom=0.13)
+fig.subplots_adjust(left=0.22, right=0.60, top=0.86, bottom=0.13)
 fig.savefig(os.path.join(BASE, "submission_figures", "Fig11_iron_MR_forest.png"), dpi=200)
 print("saved Fig11_iron_MR_forest.png")

@@ -2,8 +2,7 @@
 """Fig5：6 基因签名（GSE30122肾小球三算法共识）双向验证 ROC
 A: train 96804glom -> 30122glom / 30122tub
 B: reverse train 30122glom -> 96804glom
-C: GSE104948 独立投影（不再训练）
-输出 figures/fig_geo_external_validation.png"""
+输出 figures/fig_geo_external_validation.png（覆盖旧版7基因图）"""
 import gzip, io, os, warnings
 warnings.filterwarnings("ignore")
 import numpy as np
@@ -84,7 +83,7 @@ ax.set_title("B  Reverse validation (trained in GSE30122 glomeruli)", fontsize=1
 ax.set_xlabel("1 - specificity"); ax.set_ylabel("Sensitivity"); ax.legend(loc="lower right", fontsize=9)
 ax = axes[2]
 roc10 = pd.read_csv(os.path.join(BASE, "data", "results", "gse104948_roc.csv"))
-ax.plot(roc10.fpr, roc10.tpr, c="#9467bd", lw=2, label="GSE104948 glomeruli AUC=0.91\n(95% CI 0.76–1.00)")
+ax.plot(roc10.fpr, roc10.tpr, c="#9467bd", lw=2, label="GSE104948 glomeruli AUC=0.91\n(95% CI 0.76\u20131.00)")
 ax.plot([0, 1], [0, 1], "k--", lw=0.8)
 ax.set_title("C  Independent projection (no retraining,\n7 DKD vs 18 living donors)", fontsize=10.5)
 ax.set_xlabel("1 - specificity"); ax.set_ylabel("Sensitivity"); ax.legend(loc="lower right", fontsize=9)

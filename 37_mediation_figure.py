@@ -44,26 +44,26 @@ ax.text(5.0, len(df) + 0.28,
         f"direct effect  β′ = {c0['direct_cp']:.3f}   (total effect β = {c0['total_c']:.3f})",
         ha="center", fontsize=8.5, color="#666666")
 
-# 各中介路径
+# 各中介路径（统计量收进框内第二行，不再外挂标签、不压箭头）
 ys = np.linspace(len(df) - 0.6, 0.4, len(df))
 for (_, r), y in zip(df.iterrows(), ys):
     color = "#0072B2" if r["sig"] else "#999999"
     lw = 2.4 if r["sig"] else 1.2
-    box = FancyBboxPatch((4.05, y - 0.3), 1.9, 0.6, boxstyle="round,pad=0.08",
+    box = FancyBboxPatch((3.55, y - 0.4), 2.9, 0.8, boxstyle="round,pad=0.08",
                          fc="white", ec=color, lw=lw)
     ax.add_patch(box)
-    ax.text(5.0, y, r["label"], ha="center", va="center", fontsize=8.6, color=color)
-    ax.add_patch(FancyArrowPatch((2.25, len(df)/2 - 0.2), (4.0, y),
-                 connectionstyle="arc3,rad=0.12", arrowstyle="-|>", mutation_scale=11,
-                 color=color, lw=lw * 0.7))
-    ax.add_patch(FancyArrowPatch((6.0, y), (7.75, len(df)/2 - 0.2),
-                 connectionstyle="arc3,rad=0.12", arrowstyle="-|>", mutation_scale=11,
-                 color=color, lw=lw * 0.7))
+    ax.text(5.0, y + 0.19, r["label"], ha="center", va="center", fontsize=7.8, color=color)
     star = "*" if r["sig"] else ""
-    ax.text(5.0, y + 0.42,
+    ax.text(5.0, y - 0.19,
             f"indirect {r['indirect']:.3f} ({r['ind_lo']:.3f}, {r['ind_hi']:.3f}){star}  "
             f"prop. {r['prop_med']*100:.1f}%",
-            ha="center", fontsize=7.2, color=color)
+            ha="center", va="center", fontsize=6.6, color=color)
+    ax.add_patch(FancyArrowPatch((2.25, len(df)/2 - 0.2), (3.5, y),
+                 connectionstyle="arc3,rad=0.12", arrowstyle="-|>", mutation_scale=11,
+                 color=color, lw=lw * 0.7))
+    ax.add_patch(FancyArrowPatch((6.5, y), (7.75, len(df)/2 - 0.2),
+                 connectionstyle="arc3,rad=0.12", arrowstyle="-|>", mutation_scale=11,
+                 color=color, lw=lw * 0.7))
 
 ax.text(0.3, -0.45,
         "Survey-weighted product-of-coefficients; bootstrap 1,000 replicates; M3 covariate set.  *95% CI excludes 0.",

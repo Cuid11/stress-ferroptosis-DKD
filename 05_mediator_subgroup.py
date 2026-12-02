@@ -135,7 +135,7 @@ for k, (lab, col, logt) in enumerate(plot_meds):
         patch.set_facecolor("#eaf2fb"); patch.set_edgecolor("#4a6fa5")
     for med in bp["medians"]:
         med.set_color("#b03a48")
-    axx.set_xticklabels(groups, fontsize=8)
+    axx.set_xticklabels(["0", "1", "2", "≥3"], fontsize=8)
     axx.set_title(lab + ("\n(log scale)" if logt else ""), fontsize=9)
     axx.tick_params(labelsize=8)
 ax.axis("off")

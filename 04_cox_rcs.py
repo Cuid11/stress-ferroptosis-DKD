@@ -124,7 +124,8 @@ colors = {"0": "#4a90d9", "1": "#67b26f", "2": "#f0ad4e", ">=3": "#d9534f"}
 for g in ["0", "1", "2", ">=3"]:
     sub = d[d["AL_grp"] == g]
     km = KaplanMeierFitter()
-    km.fit(sub["time"] / 12, sub["dead"], weights=sub["wtsaf6"], label=f"AL={g} (n={len(sub)})")
+    lab = {"0": "AL = 0", "1": "AL = 1", "2": "AL = 2", ">=3": "AL ≥ 3"}[g]
+    km.fit(sub["time"] / 12, sub["dead"], weights=sub["wtsaf6"], label=f"{lab} (n={len(sub)})")
     km.plot_survival_function(ax=ax, color=colors[g], ci_show=False)
 ax.set_xlabel("Follow-up (years)"); ax.set_ylabel("Survival probability")
 ax.set_title("A. Weighted Kaplan-Meier by modified AL")

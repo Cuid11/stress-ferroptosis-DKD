@@ -28,15 +28,19 @@ def panel(ax, r, title):
     ax.scatter(x[sig & (r.logFC > 0)], y[sig & (r.logFC > 0)], s=4, c="#d62728", alpha=0.7, lw=0)
     ax.scatter(x[sig & (r.logFC < 0)], y[sig & (r.logFC < 0)], s=4, c="#1f77b4", alpha=0.7, lw=0)
     top = r[r.gene.isin(SIG6 + MARK)]
+    texts = []
     for _, row in top.iterrows():
-        ax.annotate(row.gene, (row.logFC, -np.log10(max(row.p, 1e-300))), fontsize=8,
-                    xytext=(4, 4), textcoords="offset points")
+        texts.append(ax.text(row.logFC, -np.log10(max(row.p, 1e-300)), row.gene, fontsize=8))
+    if texts:
+        from adjustText import adjust_text
+        adjust_text(texts, ax=ax, arrowprops=dict(arrowstyle="-", color="#777777", lw=0.4),
+                    expand=(1.4, 1.8), force_text=(0.5, 0.8), force_static=(0.2, 0.4))
     ax.set_title(title, fontsize=12)
     ax.set_xlabel("log2 FC")
     ax.set_ylabel("-log10 P")
     return int(sig.sum())
 
-plt.rcParams["font.family"] = ["Microsoft YaHei", "SimHei"]
+plt.rcParams["font.family"] = ["DejaVu Sans"]
 
 # A: GSE96804
 g96804 = load("limma_gse96804_deg.csv")

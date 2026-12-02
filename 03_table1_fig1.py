@@ -83,28 +83,29 @@ print(t1.to_string(index=False))
 # ---- Figure 1: 样本流程图 ----
 steps = [
     "NHANES 1999-2010\nall participants\nN = 62,160",
-    "Adults aged >= 20 y\nN = 32,464",
-    "Diabetes\n(self-report / medication /\nHbA1c>=6.5% / FPG>=126)\nN = 4,694",
+    "Adults aged ≥ 20 y\nN = 32,464",
+    "Diabetes\n(self-report / medication /\nHbA1c ≥ 6.5% / FPG ≥ 126)\nN = 4,694",
     "Complete 7-component\nmodified AL data\nN = 2,012",
     "Mortality linkage eligible\n(NDI through 2019)\nN = 2,011",
 ]
 fig, ax = plt.subplots(figsize=(5.2, 8.6))
 ax.axis("off")
 y = 1.0
+BOX_H, STEP = 0.15, 0.185  # 框高 < 步距，框间留缝，框必然闭合且文字不外溢
 for i, s in enumerate(steps):
-    box = FancyBboxPatch((0.08, y - 0.085), 0.84, 0.115,
+    box = FancyBboxPatch((0.08, y - BOX_H / 2), 0.84, BOX_H,
                          boxstyle="round,pad=0.012",
                          fc="#eaf2fb" if i < len(steps) - 1 else "#fdeecb",
                          ec="#4a6fa5", lw=1.4)
     ax.add_patch(box)
-    ax.text(0.5, y - 0.027, s, ha="center", va="center", fontsize=10.5)
+    ax.text(0.5, y, s, ha="center", va="center", fontsize=10)
     if i < len(steps) - 1:
-        ax.add_patch(FancyArrowPatch((0.5, y - 0.088), (0.5, y - 0.115),
+        ax.add_patch(FancyArrowPatch((0.5, y - BOX_H / 2 - 0.004), (0.5, y - STEP + BOX_H / 2 + 0.004),
                                      arrowstyle="-|>", mutation_scale=16,
                                      color="#4a6fa5", lw=1.4))
-    y -= 0.115
-ax.set_xlim(0, 1); ax.set_ylim(0.36, 1.03)
-ax.set_title("Figure 1. Study sample flowchart", fontsize=12, pad=12)
+    y -= STEP
+ax.set_xlim(0, 1); ax.set_ylim(y + STEP - BOX_H / 2 - 0.06, 1.12)
+ax.set_title("A  Study sample flowchart", fontsize=12, pad=12, loc="left")
 plt.tight_layout()
 plt.savefig(os.path.join(FIG, "fig1_flowchart.png"), dpi=300, bbox_inches="tight")
 print("saved fig1_flowchart.png")

@@ -34,7 +34,7 @@ cat("10-year analysis set: n =", nrow(d10), " events =", sum(d10$died10), "\n")
 des <- svydesign(ids = ~SDMVPSU, strata = ~SDMVSTRA, weights = ~wtsaf6, data = d10, nest = TRUE)
 
 fits <- list(
-  "AL>=3 alone"      = svyglm(reformulate("AL_hi", "died10"), design = des, family = quasibinomial),
+  "AL ≥ 3 alone"      = svyglm(reformulate("AL_hi", "died10"), design = des, family = quasibinomial),
   "Age + sex"        = svyglm(reformulate(cov_m2, "died10"), design = des, family = quasibinomial),
   "M3 (no AL)"       = svyglm(reformulate(cov_m3, "died10"), design = des, family = quasibinomial),
   "M3 + AL (full)"   = svyglm(reformulate(c(cov_m3, "AL7"), "died10"), design = des, family = quasibinomial)

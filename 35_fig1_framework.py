@@ -11,24 +11,24 @@ from PIL import Image
 BASE = r"D:\投稿\双热点基因\双热点基因"
 FIG = os.path.join(BASE, "figures")
 
-fig_r, ax = plt.subplots(figsize=(6.2, 7.0))
-ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.axis("off")
+fig_r, ax = plt.subplots(figsize=(6.2, 7.6))
+ax.set_xlim(0, 10); ax.set_ylim(-2.05, 10.9); ax.axis("off")  # 下限放开，第 4 框不被裁切
 layers = [
-    ("Population layer", "NHANES 1999-2010 diabetes cohort (n=2,011)\nModified 7-component allostatic load score\nSurvey-weighted Cox, RCS, sensitivity analyses\nAll-cause and cardiovascular mortality (20 yr)", "#fde0dd"),
-    ("Tissue layer", "GEO glomerular / tubulointerstitial transcriptomes\nGSE96804 (discovery) and GSE30122 (bidirectional)\nFerroptosis footprint + 6-gene signature\n(AUC 0.68-0.88 across cohorts)", "#fee8c8"),
-    ("Cell layer", "CZ CELLxGENE human kidney reference\n15 kidney cell types x normal / T2DM / CKD\nPodocyte / proximal-tubule localisation\nof signature genes", "#e5f5e0"),
-    ("Genetic & drug layer", "cis-MR (eQTL Catalogue + FinnGen R11)\nHuman Protein Atlas protein corroboration\nLINCS L1000 drug repositioning", "#e0ecf4"),
+    ("Population layer", "NHANES 1999\u20132010 diabetes cohort (n = 2,011)\nModified 7-component allostatic load score\nSurvey-weighted Cox, RCS, bootstrap mediation (16.7%)\nAll-cause and cardiovascular mortality (20 yr)", "#fde0dd"),
+    ("Tissue layer", "GEO glomerular / tubulointerstitial transcriptomes\nGSE96804 (discovery), GSE30122 and GSE104948\nFerroptosis footprint + 6-gene signature\n(AUC 0.68\u20130.88; third-cohort projection 0.913)", "#fee8c8"),
+    ("Cell layer", "CZ CELLxGENE human kidney reference\n15 kidney cell types \u00d7 normal / T2DM / CKD\nPodocyte localisation; donor-level tests in two\nsnRNA-seq cohorts incl. biopsy-confirmed DKD (KPMP)", "#e5f5e0"),
+    ("Genetic & drug layer", "cis-MR + two-sample MR of iron status and urate\n(null; acquired not germline) | depression MR (null)\nHuman Protein Atlas protein corroboration\nLINCS L1000 drug repositioning (mTOR/CDK/BET)", "#e0ecf4"),
 ]
-y = 9.2
-for title, body, color in layers:
-    ax.add_patch(FancyBboxPatch((0.6, y - 2.55), 8.8, 2.3, boxstyle="round,pad=0.08",
+y = 10.2
+for i, (title, body, color) in enumerate(layers):
+    ax.add_patch(FancyBboxPatch((0.6, y - 2.75), 8.8, 2.55, boxstyle="round,pad=0.08",
                                 fc=color, ec="#888888", lw=1.2))
-    ax.text(1.0, y - 0.75, title, fontsize=12, fontweight="bold", va="center")
-    ax.text(1.0, y - 1.72, body, fontsize=8.8, va="center", linespacing=1.45)
-    if y < 9:
-        ax.add_patch(FancyArrowPatch((5, y - 0.15 + 2.1), (5, y - 0.3),
+    ax.text(1.0, y - 0.62, title, fontsize=12, fontweight="bold", va="center")
+    ax.text(1.0, y - 1.72, body, fontsize=8.8, va="center", linespacing=1.5)
+    if i > 0:
+        ax.add_patch(FancyArrowPatch((5, y + 0.28), (5, y - 0.12),
                                      arrowstyle="-|>", mutation_scale=18, color="#555555"))
-    y -= 2.5
+    y -= 3.05
 ax.set_title("B  Integrative four-layer analysis framework", fontsize=12, pad=12)
 fig_r.savefig(os.path.join(FIG, "_fig1_right.png"), dpi=200, bbox_inches="tight")
 plt.close(fig_r)
