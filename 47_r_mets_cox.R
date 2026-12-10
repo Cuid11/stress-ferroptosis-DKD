@@ -5,7 +5,8 @@
 #   M3          : AL_grp + covariates (re-fitted inside the MetS-complete subsample)
 #   M3 + MetS   : + MetS binary (ATP III; diabetes cohort = >=2 of 4 non-glucose criteria)
 #   M3 + mets_n : + MetS component count (0-4, continuous)
-# Also reports the binary AL_high contrast and the weighted AL x MetS cross-tabulation.
+# Also reports the binary AL_high contrast, the weighted AL x MetS cross-tabulation,
+# and writes all estimates to data/results/mets_sensitivity.csv (source of Supp Table S17).
 options(survey.lonely.psu = "adjust")
 library(survey); library(survival); library(data.table)
 
@@ -85,3 +86,33 @@ cat("P(MetS|AL>=3):", round(ptab["1","1"]/sum(ptab["1",]), 3),
     " P(MetS|AL<3):", round(ptab["0","1"]/sum(ptab["0",]), 3), "\n")
 chi <- svychisq(~AL_high + mets, des)
 cat("svychisq P:", format.pval(chi$p.value, digits = 3), "\n")
+
+# ---- Persist results: data/results/mets_sensitivity.csv (source of Supp Table S17) ----
+grab <- function(fit, term, model) {
+  co <- summary(fit)$coefficients
+  data.table(model = model, term = term,
+             HR = exp(co[term,"coef"]),
+             lo = exp(co[term,"coef"]-1.96*co[term,"robust se"]),
+             hi = exp(co[term,"coef"]+1.96*co[term,"robust se"]),
+             P = co[term,"Pr(>|z|)"])
+}
+out <- rbindlist(list(
+  grab(fit0, "AL_grp1", "M3"), grab(fit0, "AL_grp2", "M3"), grab(fit0, "AL_grp>=3", "M3"),
+  grab(fit1, "AL_grp1", "M3+MetS_binary"), grab(fit1, "AL_grp2", "M3+MetS_binary"),
+  grab(fit1, "AL_grp>=3", "M3+MetS_binary"), grab(fit1, "mets", "M3+MetS_binary"),
+  grab(fit2, "AL_grp1", "M3+MetS_count"), grab(fit2, "AL_grp2", "M3+MetS_count"),
+  grab(fit2, "AL_grp>=3", "M3+MetS_count"), grab(fit2, "mets_n", "M3+MetS_count"),
+  grab(fitA, "AL_high", "M3_binary"), grab(fitB, "AL_high", "M3+MetS_binary_b"),
+  grab(fitB, "mets", "M3+MetS_binary_b")
+))
+extra <- data.table(
+  model = c("subsample", "interaction", "overlap", "overlap", "prevalence"),
+  term  = c("n_events", "AL_high_x_mets_P", "P(MetS|AL>=3)", "P(MetS|AL<3)", "MetS_prevalence"),
+  HR    = c(NA, NA, ptab["1","1"]/sum(ptab["1",]), ptab["0","1"]/sum(ptab["0",]), sum(ptab[,"1"])),
+  lo    = c(nrow(dm), NA, NA, NA, NA),
+  hi    = c(sum(dm$dead), NA, NA, NA, NA),
+  P     = c(NA, co3["AL_high:mets","Pr(>|z|)"], NA, NA, NA))
+out <- rbind(out, extra, fill = TRUE)
+dir.create(file.path(DATA, "results"), showWarnings = FALSE)
+fwrite(out, file.path(DATA, "results", "mets_sensitivity.csv"))
+cat("\nwrote", file.path(DATA, "results", "mets_sensitivity.csv"), "\n")

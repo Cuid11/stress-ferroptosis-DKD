@@ -11,6 +11,19 @@ import re
 
 DATA = "data"
 
+# ---- 0) 2003-2010 HDL lives in separate files; download from CDC if missing ----
+import os, urllib.request
+_HDL_DL = {
+    "2005_HDL_HDL_D": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/HDL_D.xpt",
+    "2007_HDL_HDL_E": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/HDL_E.xpt",
+    "2009_HDL_HDL_F": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/HDL_F.xpt",
+}
+for stem, url in _HDL_DL.items():
+    fp = f"{DATA}/nhanes_raw/{stem}.xpt"
+    if not os.path.exists(fp):
+        print("downloading", url)
+        urllib.request.urlretrieve(url, fp)
+
 # ---- 1) Waist circumference: BMXWAIST from each cycle's BMX file ----
 waist = []
 for f in sorted(glob.glob(f"{DATA}/nhanes_raw/*_BMX_*.xpt")):
