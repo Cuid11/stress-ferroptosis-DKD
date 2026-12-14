@@ -1,0 +1,22 @@
+Characteristic,AL < 3,AL ≥ 3
+"Age, years",61.0 (9.5),60.2 (9.4)
+"Female, %",55.2,50.9
+Education (1–3 scale),1.1 (0.4),1.1 (0.4)
+"Rural residence, %",70.5,68.7
+"Current smoker, %",27.9,26.5
+"Drinks alcohol, %",29.7,32.6
+"HbA1c, %",6.0 (1.5),6.2 (1.6)
+"Baseline eGFR, mL/min/1.73 m²",93.1 (15.8),92.7 (18.0)
+"BMI, kg/m²",23.8 (4.0),27.7 (6.6)
+"Waist circumference, cm",85.9 (12.5),94.1 (12.2)
+"Systolic BP, mmHg",132.7 (29.8),151.9 (36.2)
+"Diastolic BP, mmHg",74.6 (10.4),84.8 (11.4)
+"Total cholesterol, mg/dL",191.6 (38.4),220.1 (51.3)
+"Triglycerides, mg/dL",145.0 (102.8),325.4 (284.1)
+"HDL cholesterol, mg/dL",48.5 (14.7),37.6 (14.3)
+"C-reactive protein, mg/L",3.0 (8.0),5.4 (11.1)
+"Uric acid, mg/dL",4.5 (1.3),5.1 (1.5)
+AL score (0–7),1.0 (0.8),3.7 (0.9)
+"Metabolic syndrome, %",62.0,95.3
+"Died during follow-up, %",20.6,20.8
+"Lost to follow-up, %",27.7,27.6
