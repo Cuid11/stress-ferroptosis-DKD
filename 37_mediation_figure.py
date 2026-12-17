@@ -35,14 +35,16 @@ ax.add_patch(mort)
 ax.text(8.75, len(df)/2, "All-cause\nmortality", ha="center", va="center",
         color="white", fontsize=10, fontweight="bold")
 
-# 直接路径
-c0 = df.iloc[0]
+# 直接路径（归因到具体模型：复合物模型 vs GGT 单介质模型）
+ggt = df[df["mediator"] == "logGGT"].iloc[0]
+comp = df[df["mediator"] == "ferro_z"].iloc[0]
 ax.add_patch(FancyArrowPatch((1.9, len(df)/2 + 0.55), (8.1, len(df)/2 + 0.55),
              connectionstyle="arc3,rad=-0.38", arrowstyle="-|>", mutation_scale=16,
              color="#666666", lw=1.4, ls="--"))
 ax.text(5.0, len(df) + 0.28,
-        f"direct effect  β′ = {c0['direct_cp']:.3f}   (total effect β = {c0['total_c']:.3f})",
-        ha="center", fontsize=8.5, color="#666666")
+        f"direct effect  β′ = {comp['direct_cp']:.3f} (composite model) / "
+        f"{ggt['direct_cp']:.3f} (GGT-only model)   (total effect β = {comp['total_c']:.3f})",
+        ha="center", fontsize=8.2, color="#666666")
 
 # 各中介路径（统计量收进框内第二行，不再外挂标签、不压箭头）
 ys = np.linspace(len(df) - 0.6, 0.4, len(df))

@@ -14,7 +14,7 @@ FIG = os.path.join(BASE, "figures")
 fig_r, ax = plt.subplots(figsize=(6.2, 7.6))
 ax.set_xlim(0, 10); ax.set_ylim(-2.05, 10.9); ax.axis("off")  # 下限放开，第 4 框不被裁切
 layers = [
-    ("Population layer", "NHANES 1999\u20132010 diabetes cohort (n = 2,011)\nModified 7-component allostatic load score\nSurvey-weighted Cox, RCS, bootstrap mediation (16.7%)\nAll-cause and cardiovascular mortality (20 yr)", "#fde0dd"),
+    ("Population layer", "NHANES 1999\u20132010 diabetes cohort (n = 2,011)\nCHARLS 2011\u20132023 diabetes cohort (n = 1,620)\nModified 7-component allostatic load score\nMortality (20 yr / 12 yr) + 4-yr eGFR decline (CHARLS)", "#fde0dd"),
     ("Tissue layer", "GEO glomerular / tubulointerstitial transcriptomes\nGSE96804 (discovery), GSE30122 and GSE104948\nFerroptosis footprint + 6-gene signature\n(AUC 0.68\u20130.88; third-cohort projection 0.913)", "#fee8c8"),
     ("Cell layer", "CZ CELLxGENE human kidney reference\n15 kidney cell types \u00d7 normal / T2DM / CKD\nPodocyte localisation; donor-level tests in two\nsnRNA-seq cohorts incl. biopsy-confirmed DKD (KPMP)", "#e5f5e0"),
     ("Genetic & drug layer", "cis-MR + two-sample MR of iron status and urate\n(null; acquired not germline) | depression MR (null)\nHuman Protein Atlas protein corroboration\nLINCS L1000 drug repositioning (mTOR/CDK/BET)", "#e0ecf4"),

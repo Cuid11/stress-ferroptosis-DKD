@@ -41,7 +41,7 @@ print(valid[["gene", "tissue", "wald_beta", "wald_se", "wald_p"]].round(4).to_st
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-plt.rcParams["font.family"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+plt.rcParams["font.family"] = ["DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
 d = df.sort_values("wald_beta").reset_index(drop=True)
@@ -49,13 +49,14 @@ d["label"] = d.gene + " (" + d.tissue.map({"blood": "whole blood", "kidney": "ki
 fig, ax = plt.subplots(figsize=(8.5, 6))
 y = np.arange(len(d))
 colors = ["#d62728" if v else "#7f7f7f" for v in d["instrument_valid"]]
-ax.errorbar(d.wald_beta, y, xerr=1.96 * d.wald_se, fmt="o", c="#2c7fb8", capsize=3)
-for i, (b, yy, c) in enumerate(zip(d.wald_beta, y, colors)):
+# 逐行绘制，误差线与点同色（红=通过筛选，灰=exploratory），避免整体蓝色误差线与图例冲突
+for b, se, yy, c in zip(d.wald_beta, d.wald_se, y, colors):
+    ax.errorbar(b, yy, xerr=1.96 * se, fmt="none", ecolor=c, elinewidth=1.6, capsize=3)
     ax.plot(b, yy, "o", c=c, ms=7)
 ax.axvline(0, c="k", lw=0.8, ls="--")
 ax.set_yticks(y); ax.set_yticklabels(d.label, fontsize=10)
 ax.set_xlabel("Wald ratio beta (DKD logOR per expression unit; delta-method SE)")
-ax.set_title("cis-MR: signature gene expression to DKD\n(red = instruments passing permutation p<0.05 and F>10; grey = exploratory)", fontsize=9.5)
+ax.set_title("cis-MR: signature gene expression to DKD\n(red = instruments passing permutation P < 0.05 and F > 10; grey = exploratory)", fontsize=9.5)
 xmax = (d.wald_beta + 1.96 * d.wald_se).max()
 for i, r in d.iterrows():
     ax.text(xmax * 1.05, i, f"p={r.wald_p:.3f} q={r.wald_fdr:.3f}", va="center",
