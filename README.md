@@ -76,6 +76,12 @@ All results are derived exclusively from publicly available, de-identified datas
 > `48_graphical_abstract.py` (new): graphical abstract redrawn for the
 > two-cohort design.
 
+> **v1.4.3 (2026-12-17):** figure readability fixes —
+> `charls_analysis/c07_flow_s11.py` (Suppl. Fig. S11): explicit box
+> geometry so every arrow runs border-to-border (previously the mortality
+> arrow started inside the analysis-cohort box); `37_mediation_figure.py`
+> (Fig. 2C): grey labels darkened for print legibility. No analytical change.
+
 ## Data sources
 
 | Dataset | Access | Content |
