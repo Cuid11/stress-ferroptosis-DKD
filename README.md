@@ -55,6 +55,13 @@ All results are derived exclusively from publicly available, de-identified datas
 > Suppl. Table S22) and a restricted-cubic-spline dose–response curve for
 > continuous AL (Suppl. Fig. S13).
 
+> **v1.4.1 (2026-12-17):** added g-computation adjusted absolute risks for
+> the CHARLS kidney endpoints (`charls_analysis/c10_absolute_risk.py`,
+> `absolute_risk_s23.csv`): the adjusted 4-year risk of eGFR decline ≥ 30%
+> was 10.1% with AL ≥ 3 versus 3.7% below the threshold (risk difference
+> 6.4 percentage points, 95% CI 1.4–11.5 from 1,000 community-cluster
+> bootstrap replicates; number needed to screen ≈ 16; Suppl. Table S23).
+
 ## Data sources
 
 | Dataset | Access | Content |
@@ -158,6 +165,9 @@ charls_analysis/           CHARLS replication layer (v1.4.0):
                              the seven AL components (Suppl. Table S22) and
                              RCS dose–response for continuous AL
                              (Suppl. Fig. S13)
+  c10_absolute_risk.py       Revision-3 add-on: g-computation adjusted
+                             absolute risks for the kidney endpoints with
+                             community-cluster bootstrap CIs (Suppl. Table S23)
 results/                   Key result tables (mediation, stability, GSE104948,
                            Wilson 2022 donor-level, DCA model C-indices,
                            iron/urate MR, KPMP donor-level)
@@ -214,7 +224,7 @@ pip install -r requirements.txt
 1. Download the source datasets from the links above into a local `data/` directory.
 2. Run scripts in numeric order; each writes intermediate tables to `data/` and
    figures to `figures/`. The CHARLS layer lives under `charls_analysis/`
-   (run `c01`–`c09` in order after placing CHARLS wave files in its `data/`).
+   (run `c01`–`c10` in order after placing CHARLS wave files in its `data/`).
 3. `28_r_survey_cox.R`, `29_r_limma.R` and `32_r_sensitivity_cmprsk.R` are the
    independent R replications: point estimates match the Python pipeline
    (survey-Cox concordant; limma logFC correlation r = 1.0 vs the Python Welch
