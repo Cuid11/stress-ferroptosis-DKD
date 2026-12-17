@@ -62,6 +62,20 @@ All results are derived exclusively from publicly available, de-identified datas
 > 6.4 percentage points, 95% CI 1.4–11.5 from 1,000 community-cluster
 > bootstrap replicates; number needed to screen ≈ 16; Suppl. Table S23).
 
+> **v1.4.2 (2026-12-17):** figure-layer corrections from visual review —
+> `33_cismr_corrected.py` (Suppl. Fig. S8A): error bars are now drawn per
+> instrument in the instrument-class colour (red = passing permutation
+> P < 0.05 and F > 10; grey = exploratory), fixing a mismatch between the
+> plotted error bars and the panel legend; `30b_fig4_volcano_limma.py`
+> (Suppl. Fig. S6): volcano panel titles standardised
+> (glomeruli / tubulointerstitium); `37_mediation_figure.py` (Fig. 2C): the
+> direct-effect label is now attributed explicitly to the composite model
+> versus the GGT-only model; `35_fig1_framework.py` (Suppl. Fig. S5B): the
+> population layer now lists both cohorts (NHANES n = 2,011; CHARLS
+> n = 1,620) and the CHARLS longitudinal kidney endpoint;
+> `48_graphical_abstract.py` (new): graphical abstract redrawn for the
+> two-cohort design.
+
 ## Data sources
 
 | Dataset | Access | Content |
@@ -143,6 +157,7 @@ All results are derived exclusively from publicly available, de-identified datas
 45_iron_mr_forest.py       Fig 11: MR forest plot (iron biomarkers + urate)
 46_urate_mr.py             Two-sample MR: Cho 2024 serum urate (GCST90319906,
                            149 instruments; null)
+48_graphical_abstract.py   Graphical abstract (two-cohort version; v1.4.2)
 charls_analysis/           CHARLS replication layer (v1.4.0):
   c01_build_baseline.py      Wave-1 (2011) baseline: diabetes definition,
                              covariates, blood-weighted sample
