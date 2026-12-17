@@ -1,0 +1,10 @@
+block,analysis,term,n,estimate,lo,hi,p
+interaction,"AL x sex interaction, Model 3, AL >=3",AL x female,1594,0.505,0.281,0.908,0.0224
+interaction,"AL x sex interaction, Model 3, AL per point",AL x female,1594,0.873,0.726,1.051,0.1506
+kidney_mets,"eGFR decline >=30%, M3+MetS, AL >=3",al7_ge3,913,3.487,1.53,7.95,0.003
+kidney_mets,"eGFR decline >=40%, M3+MetS, AL >=3",al7_ge3,913,2.796,1.106,7.066,0.0298
+kidney_mets,"Incident eGFR <60, M3+MetS, AL >=3",al7_ge3,889,2.603,1.121,6.044,0.026
+kidney_mets,"eGFR slope, M3+MetS, AL >=3",al7_ge3,913,-0.922,-1.643,-0.202,0.0121
+ua_mediation,a-path: AL per point -> uric acid,al7,913,0.211,0.124,0.298,0.0
+ua_mediation,b-path: uric acid -> eGFR slope (AL-adjusted),newua,913,-0.484,-0.751,-0.217,0.0004
+ua_mediation,direct: AL per point -> eGFR slope (urate-adjusted),al7,913,-0.129,-0.326,0.067,0.1968
