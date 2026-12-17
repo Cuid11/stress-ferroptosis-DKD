@@ -43,7 +43,12 @@ All results are derived exclusively from publicly available, de-identified datas
 > eGFR decline ≥ 30% (OR 3.01, 95% CI 1.37–6.59, P = 0.006), ≥ 40% decline
 > (OR 2.75, 1.11–6.82), incident eGFR < 60 (OR 2.34, 1.04–5.25) and a faster
 > eGFR slope (−0.83 mL/min/1.73 m² per year, P = 0.013), with uric acid
-> partially mediating the slope association.
+> partially mediating the slope association. Revision add-ons (c08): the
+> mortality null masked an AL × sex interaction (P = 0.022; nominally
+> protective in women, HR 0.61), kidney endpoints survived MetS adjustment
+> (decline ≥ 30% OR 3.49, 1.53–7.95), uric-acid mediation estimates are
+> persisted, and attrition composition is documented (43.2% without repeat
+> creatinine, balanced by AL group).
 
 ## Data sources
 
@@ -141,6 +146,9 @@ charls_analysis/           CHARLS replication layer (v1.4.0):
                              uric-acid mediation exploration
   c06_fig_charls.py          Main Fig 4 (mortality forest + kidney endpoints)
   c07_flow_s11.py            CHARLS cohort flow diagram (Suppl. Fig S11)
+  c08_revision_analyses.py   Revision add-ons: AL × sex interaction,
+                             MetS-adjusted kidney endpoints, uric-acid
+                             mediation table, attrition composition
 results/                   Key result tables (mediation, stability, GSE104948,
                            Wilson 2022 donor-level, DCA model C-indices,
                            iron/urate MR, KPMP donor-level)
@@ -179,7 +187,9 @@ dl.py, tabix_http.py       Download / tabix-over-HTTP helpers
   from blood-draw selection; weakened inflammatory arm); the longitudinal
   kidney endpoints replicated robustly across weighting and scoring variants
   (`charls_analysis/c03–c05`). Organ-level endpoints converge across the two
-  national cohorts; the mortality endpoint does not — both are reported.
+  national cohorts; the mortality endpoint does not — both are reported. An
+  AL × sex interaction for mortality (P = 0.022) and MetS-adjusted kidney
+  estimates are documented in `charls_analysis/c08_revision_analyses.py`.
 
 ## Environment
 
@@ -195,7 +205,7 @@ pip install -r requirements.txt
 1. Download the source datasets from the links above into a local `data/` directory.
 2. Run scripts in numeric order; each writes intermediate tables to `data/` and
    figures to `figures/`. The CHARLS layer lives under `charls_analysis/`
-   (run `c01`–`c07` in order after placing CHARLS wave files in its `data/`).
+   (run `c01`–`c08` in order after placing CHARLS wave files in its `data/`).
 3. `28_r_survey_cox.R`, `29_r_limma.R` and `32_r_sensitivity_cmprsk.R` are the
    independent R replications: point estimates match the Python pipeline
    (survey-Cox concordant; limma logFC correlation r = 1.0 vs the Python Welch
