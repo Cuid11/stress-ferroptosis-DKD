@@ -33,7 +33,7 @@ All results are derived exclusively from publicly available, de-identified datas
 > NHANES is essentially unchanged after adjustment for ATP-III metabolic
 > syndrome, supporting an AL-specific signal beyond MetS overlap.
 
-> **v1.4.0 (2026-12-14):** added the CHARLS replication layer
+> **v1.4.0 (2026-12-17):** added the CHARLS replication layer
 > (`charls_analysis/`) — an independent Chinese cohort (CHARLS 2011–2023,
 > 1,620 adults with diabetes and complete AL components). The AL–mortality
 > association did not replicate (weighted M3 HR 0.91, 95% CI 0.67–1.24;
@@ -48,7 +48,12 @@ All results are derived exclusively from publicly available, de-identified datas
 > protective in women, HR 0.61), kidney endpoints survived MetS adjustment
 > (decline ≥ 30% OR 3.49, 1.53–7.95), uric-acid mediation estimates are
 > persisted, and attrition composition is documented (43.2% without repeat
-> creatinine, balanced by AL group).
+> creatinine, balanced by AL group). Revision-2 add-ons (c09):
+> component-level analysis of the seven AL components against 4-year eGFR
+> decline ≥ 30% (mutually adjusted weighted logistic; triglycerides the
+> leading nominal contributor, OR 2.65, 95% CI 1.18–5.98, BH q = 0.13;
+> Suppl. Table S22) and a restricted-cubic-spline dose–response curve for
+> continuous AL (Suppl. Fig. S13).
 
 ## Data sources
 
@@ -149,6 +154,10 @@ charls_analysis/           CHARLS replication layer (v1.4.0):
   c08_revision_analyses.py   Revision add-ons: AL × sex interaction,
                              MetS-adjusted kidney endpoints, uric-acid
                              mediation table, attrition composition
+  c09_revision2.py           Revision-2 add-ons: component-level analysis of
+                             the seven AL components (Suppl. Table S22) and
+                             RCS dose–response for continuous AL
+                             (Suppl. Fig. S13)
 results/                   Key result tables (mediation, stability, GSE104948,
                            Wilson 2022 donor-level, DCA model C-indices,
                            iron/urate MR, KPMP donor-level)
@@ -205,7 +214,7 @@ pip install -r requirements.txt
 1. Download the source datasets from the links above into a local `data/` directory.
 2. Run scripts in numeric order; each writes intermediate tables to `data/` and
    figures to `figures/`. The CHARLS layer lives under `charls_analysis/`
-   (run `c01`–`c08` in order after placing CHARLS wave files in its `data/`).
+   (run `c01`–`c09` in order after placing CHARLS wave files in its `data/`).
 3. `28_r_survey_cox.R`, `29_r_limma.R` and `32_r_sensitivity_cmprsk.R` are the
    independent R replications: point estimates match the Python pipeline
    (survey-Cox concordant; limma logFC correlation r = 1.0 vs the Python Welch
